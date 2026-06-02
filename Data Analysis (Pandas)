@@ -1,0 +1,19 @@
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("students.csv")
+
+# Remove missing values
+df = df.dropna()
+
+# Filter students with marks > 70
+filtered = df[df["Marks"] > 70]
+
+# Group by Department and calculate average marks
+summary = df.groupby("Department")["Marks"].mean()
+
+print("Filtered Data:")
+print(filtered)
+
+print("\nAverage Marks by Department:")
+print(summary)
